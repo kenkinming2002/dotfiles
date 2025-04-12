@@ -1,5 +1,3 @@
-#!/bin/sh
-
 export XMODIFIERS="@im=fcitx"
 export QT_IM_MODULE=fcitx
 export GTK_IM_MODULE=fcitx
@@ -9,5 +7,3 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.nix-profile/bin:$PATH"
-
-exec river
