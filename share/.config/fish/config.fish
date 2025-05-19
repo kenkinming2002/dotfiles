@@ -7,3 +7,5 @@ chmod 700 $XDG_RUNTIME_DIR
 
 umask 077
 
+bind -M default \co ranger-cd
+bind -M insert \co ranger-cd
