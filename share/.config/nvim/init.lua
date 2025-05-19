@@ -23,6 +23,7 @@ require("lazy").setup({
   'matze/vim-meson',
   'morhetz/gruvbox',
   'neovim/nvim-lspconfig',
+  'ziglang/zig.vim',
   'mfussenegger/nvim-jdtls',
   'nvim-treesitter/nvim-treesitter',
   'saadparwaiz1/cmp_luasnip',
