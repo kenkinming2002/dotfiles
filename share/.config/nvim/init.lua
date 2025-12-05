@@ -1,4 +1,4 @@
--- 1: Setup lazy.nvim plugin manager
+-- Setup lazy.nvim plugin manager
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if vim.fn.isdirectory(lazypath) == 0 then
   print("Downloading lazy.nvim...")
@@ -7,7 +7,7 @@ if vim.fn.isdirectory(lazypath) == 0 then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- 2: Download package
+-- Download package
 require("lazy").setup({
   'L3MON4D3/LuaSnip',
   'cstrahan/vim-capnp',
@@ -32,7 +32,7 @@ require("lazy").setup({
   'kenkinming2002/align.nvim'
 })
 
--- 3: Requires
+-- Requires
 local cmp               = require('cmp')
 local cmp_nvim_lsp      = require('cmp_nvim_lsp')
 local lspconfig         = require('lspconfig')
@@ -42,11 +42,11 @@ local nvim_tree_api     = require('nvim-tree.api')
 local telescope_builtin = require('telescope.builtin')
 local align             = require('align')
 
--- 3: Snippet Engine - luasnip
+-- Snippet Engine - luasnip
 vim.keymap.set({'i', 's'}, '<C-J>',  function() if luasnip.expand_or_jumpable() then luasnip.expand_or_jump() end end);
 vim.keymap.set({'i', 's'}, '<CS-J>', function() if luasnip.jumpable(-1)         then luasnip.jump(-1)         end end);
 
--- 4: Completion-Engine - nvim-cmp
+-- Completion-Engine - nvim-cmp
 cmp_nvim_lsp.default_capabilities()
 cmp.setup {
   snippet = { expand = function(args) luasnip.lsp_expand(args.body) end },
@@ -82,7 +82,7 @@ cmp.setup {
   },
 }
 
--- 5: LSP
+-- LSP
 local lsp_servers = {
   ['clangd']        = {},
   ['rust_analyzer'] = {},
@@ -106,7 +106,7 @@ for server, setup_params in pairs(lsp_servers) do
   lspconfig[server].setup(setup_params)
 end
 
--- 6: telescope
+-- telescope
 require('telescope').setup{
   -- See https://github.com/nvim-telescope/telescope.nvim/issues/2105
   pickers = {
@@ -120,7 +120,7 @@ vim.keymap.set('n', '<leader>fg', telescope_builtin.live_grep, {})
 vim.keymap.set('n', '<leader>fb', telescope_builtin.buffers, {})
 vim.keymap.set('n', '<leader>fh', telescope_builtin.help_tags, {})
 
--- 7: nvim-tree
+-- nvim-tree
 nvim_tree.setup {
   on_attach = function(bufnr)
     local function opts(desc)
@@ -181,14 +181,14 @@ nvim_tree.setup {
 }
 vim.keymap.set('n', '<leader>e', nvim_tree_api.tree.toggle, { silent = true })
 
- -- Diagnostic
+-- Diagnostic
 vim.diagnostic.enable = true
 vim.diagnostic.config({ virtual_text = true, })
 
 vim.keymap.set('n', '<S-P>', function () vim.diagnostic.goto_prev() end, { silent = true })
 vim.keymap.set('n', '<S-N>', function () vim.diagnostic.goto_next() end, { silent = true })
 
- -- 8: Options
+-- Options
 vim.opt.softtabstop    = 2
 vim.opt.shiftwidth     = 2
 vim.opt.expandtab      = true
@@ -197,16 +197,16 @@ vim.opt.termguicolors  = true
 vim.opt.relativenumber = true
 vim.opt.shell          = '/bin/sh'
 
- -- 9: Colorscheme
+-- Colorscheme
 vim.cmd('colorscheme gruvbox')
 
- -- 10: Keymaps
+-- Keymaps
 vim.keymap.set('n', '<C-P>', '<cmd>cprevious<cr>', { silent = true })
 vim.keymap.set('n', '<C-N>', '<cmd>cnext<cr>',     { silent = true })
 
 vim.keymap.set({'n', 'v'}, '<leader>a', ':Align<cr>', { silent = true })
 
- -- 11: Useful Stuffs
+-- Useful Stuffs
 local id = vim.api.nvim_create_augroup('TrailingWhitespaces', {})
 vim.api.nvim_create_autocmd('BufWrite', {
   group = id,
