@@ -181,6 +181,13 @@ nvim_tree.setup {
 }
 vim.keymap.set('n', '<leader>e', nvim_tree_api.tree.toggle, { silent = true })
 
+ -- Diagnostic
+vim.diagnostic.enable = true
+vim.diagnostic.config({ virtual_text = true, })
+
+vim.keymap.set('n', '<S-P>', function () vim.diagnostic.goto_prev() end, { silent = true })
+vim.keymap.set('n', '<S-N>', function () vim.diagnostic.goto_next() end, { silent = true })
+
  -- 8: Options
 vim.opt.softtabstop    = 2
 vim.opt.shiftwidth     = 2
@@ -196,6 +203,7 @@ vim.cmd('colorscheme gruvbox')
  -- 10: Keymaps
 vim.keymap.set('n', '<C-P>', '<cmd>cprevious<cr>', { silent = true })
 vim.keymap.set('n', '<C-N>', '<cmd>cnext<cr>',     { silent = true })
+
 vim.keymap.set({'n', 'v'}, '<leader>a', ':Align<cr>', { silent = true })
 
  -- 11: Useful Stuffs
