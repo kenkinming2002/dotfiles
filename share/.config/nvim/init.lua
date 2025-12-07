@@ -35,7 +35,6 @@ require("lazy").setup({
 -- Requires
 local cmp               = require('cmp')
 local cmp_nvim_lsp      = require('cmp_nvim_lsp')
-local lspconfig         = require('lspconfig')
 local luasnip           = require('luasnip')
 local nvim_tree         = require('nvim-tree')
 local nvim_tree_api     = require('nvim-tree.api')
@@ -83,17 +82,8 @@ cmp.setup {
 }
 
 -- LSP
-local lsp_servers = {
-  ['clangd']        = {},
-  ['rust_analyzer'] = {},
-  ['pyright']       = {},
-  ['tsserver']      = {},
-  ['zls']           = {},
-  ['hls']           = { filetypes = { 'haskell', 'lhaskell', 'cabal' } },
-}
-
-for server, setup_params in pairs(lsp_servers) do
-  setup_params.on_attach = function(client, bufnr)
+vim.lsp.config('*', {
+  on_attach = function(client, bufnr)
     vim.keymap.set('n', '<leader>d', vim.lsp.buf.declaration,     { buffer = bufnr, silent = true})
     vim.keymap.set('n', '<leader>D', vim.lsp.buf.definition,      { buffer = bufnr, silent = true})
     vim.keymap.set('n', '<leader>i', vim.lsp.buf.implementation,  { buffer = bufnr, silent = true})
@@ -102,9 +92,18 @@ for server, setup_params in pairs(lsp_servers) do
     vim.keymap.set('n', '<leader>h', vim.lsp.buf.hover,           { buffer = bufnr, silent = true})
     vim.keymap.set('n', '<leader>c', vim.lsp.buf.code_action,     { buffer = bufnr, silent = true})
   end
-  setup_params.capabilities = capabilities
-  lspconfig[server].setup(setup_params)
-end
+})
+
+vim.lsp.config('hls', { filetypes = { 'haskell', 'lhaskell', 'cabal' } })
+
+vim.lsp.enable({
+  'clangd',
+  'rust_analyzer',
+  'pyright',
+  'tsserver',
+  'zls',
+  'hls',
+})
 
 -- telescope
 require('telescope').setup{
