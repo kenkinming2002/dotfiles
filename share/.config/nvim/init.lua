@@ -185,8 +185,8 @@ vim.keymap.set('n', '<leader>e', nvim_tree_api.tree.toggle, { silent = true })
 vim.diagnostic.enable = true
 vim.diagnostic.config({ virtual_text = true, })
 
-vim.keymap.set('n', '<S-P>', function () vim.diagnostic.goto_prev() end, { silent = true })
-vim.keymap.set('n', '<S-N>', function () vim.diagnostic.goto_next() end, { silent = true })
+vim.keymap.set('n', '<esc>p', function () vim.diagnostic.goto_prev() end, { silent = true })
+vim.keymap.set('n', '<esc>n', function () vim.diagnostic.goto_next() end, { silent = true })
 
 -- Options
 vim.opt.softtabstop    = 2
