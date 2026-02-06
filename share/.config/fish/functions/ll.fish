@@ -1,3 +1,3 @@
 function ll
-  command ls -lvh --color=auto --ignore=lost+found $argv
+  command ls -lvh --group-directories-first --color=auto --ignore=lost+found $argv
 end
