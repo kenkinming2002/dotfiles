@@ -106,6 +106,7 @@ vim.lsp.enable({
   'tsserver',
   'zls',
   'hls',
+  'gopls',
 })
 
 -- telescope
@@ -179,7 +180,14 @@ nvim_tree.setup {
     vim.keymap.set('n', 'Y',              nvim_tree_api.fs.copy.relative_path,          opts('Copy Relative Path'))
     vim.keymap.set('n', '<2-LeftMouse>',  nvim_tree_api.node.open.edit,                 opts('Open'))
     vim.keymap.set('n', '<2-RightMouse>', nvim_tree_api.tree.change_root_to_node,       opts('CD'))
-  end
+  end,
+  renderer = {
+    icons = {
+      git_placement = "after",
+      modified_placement = "after",
+      hidden_placement = "after",
+    },
+  },
 }
 vim.keymap.set('n', '<leader>e', nvim_tree_api.tree.toggle, { silent = true })
 
