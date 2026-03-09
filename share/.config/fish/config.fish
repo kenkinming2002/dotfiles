@@ -9,3 +9,6 @@ umask 077
 
 bind -M default \co ranger-cd
 bind -M insert \co ranger-cd
+
+bind -M default \cp fzf-cd
+bind -M insert \cp fzf-cd
