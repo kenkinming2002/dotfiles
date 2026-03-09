@@ -6,6 +6,8 @@ bind index,pager \Ck sidebar-prev
 bind index,pager \Cj sidebar-next
 bind index,pager \Ce sidebar-open
 
+set sort=reverse-date-received
+
 set pgp_use_gpg_agent
 set pgp_self_encrypt
 set crypt_auto_encrypt
