@@ -2,7 +2,7 @@
   "layer"    : "top",
   "position" : "top",
 
-  "modules-left"   : [],
+  "modules-left"   : ["sway/workspaces", "sway/mode", "sway/scratchpad"],
   "modules-center" : [],
   "modules-right"  : ["tray", "battery", "memory", "cpu", "disk", "clock", "wireplumber"],
 
