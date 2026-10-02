@@ -25,7 +25,7 @@ require("lazy").setup({
   'neovim/nvim-lspconfig',
   'ziglang/zig.vim',
   'mfussenegger/nvim-jdtls',
-  'nvim-treesitter/nvim-treesitter',
+  { 'nvim-treesitter/nvim-treesitter', branch = 'main'  },
   'saadparwaiz1/cmp_luasnip',
   'tikhomirov/vim-glsl',
   { 'nvim-telescope/telescope.nvim', tag = '0.1.5', dependencies = { 'nvim-lua/plenary.nvim' } },
