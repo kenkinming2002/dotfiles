@@ -211,8 +211,11 @@ vim.opt.shell          = '/bin/sh'
 vim.cmd('colorscheme gruvbox')
 
 -- Keymaps
-vim.keymap.set('n', '<C-P>', '<cmd>cprevious<cr>', { silent = true })
-vim.keymap.set('n', '<C-N>', '<cmd>cnext<cr>',     { silent = true })
+vim.keymap.set('n', '<C-p>', '<cmd>cprevious<cr>', { silent = true })
+vim.keymap.set('n', '<C-n>', '<cmd>cnext<cr>',     { silent = true })
+
+vim.keymap.set('n', '<A-p>', '<cmd>lprevious<cr>', { silent = true })
+vim.keymap.set('n', '<A-n>', '<cmd>lnext<cr>',     { silent = true })
 
 vim.keymap.set({'n', 'v'}, '<leader>a', ':Align<cr>', { silent = true })
 
