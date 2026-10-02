@@ -42,8 +42,8 @@ local telescope_builtin = require('telescope.builtin')
 local align             = require('align')
 
 -- Snippet Engine - luasnip
-vim.keymap.set({'i', 's'}, '<C-J>',  function() if luasnip.expand_or_jumpable() then luasnip.expand_or_jump() end end);
-vim.keymap.set({'i', 's'}, '<CS-J>', function() if luasnip.jumpable(-1)         then luasnip.jump(-1)         end end);
+-- vim.keymap.set({'i', 's'}, '<esc>n', function() if luasnip.expand_or_jumpable() then luasnip.expand_or_jump() end end);
+-- vim.keymap.set({'i', 's'}, '<esc>p', function() if luasnip.jumpable(-1) then luasnip.jump(-1) end end);
 
 -- Completion-Engine - nvim-cmp
 cmp_nvim_lsp.default_capabilities()
