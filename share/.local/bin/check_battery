@@ -1,8 +1,0 @@
-#!/bin/sh
-threshold=30
-display=":0"
-
-grep -q "Discharging" /sys/class/power_supply/BAT1/status || exit 0
-[ `cat /sys/class/power_supply/BAT1/capacity` -le $threshold ] || exit 0
-
-env DISPLAY=$display notify-send --expire-time=60000 --urgency=critical "BATTERY LOW" "Please plug in the power cable"
